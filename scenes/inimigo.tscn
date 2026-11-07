@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cg58yx0skjslg" path="res://Scripts/inimigo.gd" id="1_61lki"]
 [ext_resource type="Resource" uid="uid://de6q4yuur3uhq" path="res://resources/inimigos/inimigo_alien.tres" id="2_61lki"]
+[ext_resource type="FontFile" uid="uid://bn6hfjgb4vu7u" path="res://fonts/DeliciousHandrawn-Regular.ttf" id="4_ui621"]
 
 [sub_resource type="Animation" id="Animation_g45jm"]
 length = 0.001
@@ -60,3 +61,22 @@ collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1354223910]
 shape = SubResource("RectangleShape2D_0b8xr")
+
+[node name="Vida" type="RichTextLabel" parent="." unique_id=1900478187]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.0
+offset_top = -157.0
+offset_right = 82.0
+offset_bottom = -103.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_ui621")
+theme_override_font_sizes/normal_font_size = 41
+text = "Vida: "
+horizontal_alignment = 1
+vertical_alignment = 1

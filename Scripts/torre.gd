@@ -14,6 +14,11 @@ var cooldown := 0.0
 
 func _ready() -> void:
 	if status:
+		# Cada torre mantém sua própria lista de magias aplicadas.
+		status.magias = status.magias.duplicate()
+		if status.magias.size() > StatusTorre.LIMITE_MAGIAS:
+			status.magias.resize(StatusTorre.LIMITE_MAGIAS)
+		status.magias_quantidade = status.magias.size()
 		dano = status.dano
 		vel = status.vel
 		alcance = status.alcance
@@ -58,8 +63,12 @@ func _on_area_exited(area):
 	if area.is_in_group("inimigos"):
 		inimigos.erase(area)
 
-func adicionar_magia(magia: StatusMagia) -> void:
+func adicionar_magia(magia: StatusMagia) -> bool:
+	if not status or not status.pode_adicionar_magia():
+		return false
+
 	status.magias.append(magia)
+	status.magias_quantidade = status.magias.size()
 	match magia.tipo:
 		StatusMagia.Tipo.DANO:
 			dano += magia.valor
@@ -68,17 +77,19 @@ func adicionar_magia(magia: StatusMagia) -> void:
 			detection_area.scale.x = alcance
 			detection_area.scale.y = alcance
 		StatusMagia.Tipo.VELOCIDADE:
-			vel = max(0.15, vel / (1.0 + magia.valor))
+			vel = max(0.5, vel / (1.0 + magia.valor))
+	return true
 
 func aplicar_magias() -> void:
 	for magia in status.magias:
+		
 		match magia.tipo:
 			StatusMagia.Tipo.DANO:
 				dano += magia.valor
 			StatusMagia.Tipo.ALCANCE:
 				alcance += magia.valor
 			StatusMagia.Tipo.VELOCIDADE:
-				vel = max(0.15, vel / (1.0 + magia.valor))
+				vel = max(0.5, vel / (1.0 + magia.valor))
 
 func _on_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -86,7 +97,7 @@ func _on_gui_input(event: InputEvent) -> void:
 
 func _on_mouse_entered() -> void:
 	stats.visible = true
-	stats_text.text = "Dano: " + String.num_int64(dano) + "\nAlcance: " + String.num_int64(alcance) + "\nVelocidade: " + String.num_int64(vel)
+	stats_text.text = "Dano: " + String.num_int64(dano) + "\nAlcance: " + String.num_int64(alcance) + "\nVelocidade: " + String.num(vel, 2) + "\nMagias: " + str(status.magias.size()) + "/" + str(StatusTorre.LIMITE_MAGIAS)
 	pass # Replace with function body.
 
 func _on_mouse_exited() -> void:

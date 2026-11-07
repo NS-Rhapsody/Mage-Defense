@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dabri42ce3nu0" path="res://scenes/market_buy.tscn" id="5_waasj"]
 [ext_resource type="FontFile" uid="uid://bn6hfjgb4vu7u" path="res://fonts/DeliciousHandrawn-Regular.ttf" id="6_2tu6c"]
 [ext_resource type="PackedScene" uid="uid://bwirxrgwu68vh" path="res://scenes/choose_tower.tscn" id="7_mjdn2"]
-[ext_resource type="Script" path="res://Scripts/resources/status_torre.gd" id="8_im8u8"]
+[ext_resource type="Script" uid="uid://v1vskglcruqb" path="res://Scripts/resources/status_torre.gd" id="8_im8u8"]
 [ext_resource type="Resource" uid="uid://cmvwcy0nbit64" path="res://resources/torres/torre_balestra_movel.tres" id="9_w8l1l"]
 [ext_resource type="Resource" uid="uid://ck8lnsinknjyb" path="res://resources/torres/torre_canhao.tres" id="10_molfm"]
 [ext_resource type="Texture2D" uid="uid://lgwvk10y58kx" path="res://assets/sprites/caminhos/CaminhoA.png" id="10_vewxl"]

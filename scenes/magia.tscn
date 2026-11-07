@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dpddn0wck1y1y"]
 
-[ext_resource type="Script" uid="uid://dwjs4hrpi23nh" path="res://Scripts/magia.gd" id="1_1jbwh"]
+[ext_resource type="Script" path="res://Scripts/magia.gd" id="1_1jbwh"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1jbwh"]
 

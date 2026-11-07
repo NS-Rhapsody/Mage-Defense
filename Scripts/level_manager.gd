@@ -15,6 +15,7 @@ var vida_maxima: int = 15
 var dinheiro_atual: int = 10
 var choose_tower := true
 var inventario_magia: Array[StatusMagia]
+var aviso_magia: String = ""
 signal inventario_mudou
 
 func _ready() -> void:
@@ -26,7 +27,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if magia_selecionada:
 		magia_selecionada_quadrado.visible = true
-		magia_selecionada_text.text = "Magia selecionada: " + magia_selecionada.nome
+		magia_selecionada_text.text = aviso_magia if not aviso_magia.is_empty() else "Magia selecionada: " + magia_selecionada.nome
 	else:
 		magia_selecionada_quadrado.visible = false
 	pass
@@ -50,10 +51,10 @@ func aumentar_onda(onda):
 	ui_controller.atualizar_onda(enemy_controller.wave)
 
 func selecionar_magia(magia: StatusMagia) -> void:
+	aviso_magia = ""
 	if magia.tipo == StatusMagia.Tipo.CURA:
 		vida_atual = min(vida_atual + int(magia.valor), vida_maxima)
 		ui_controller.atualizar_vida(vida_atual)
-
 		inventario_magia.erase(magia)
 		inventario_mudou.emit()
 		return
@@ -62,7 +63,11 @@ func selecionar_magia(magia: StatusMagia) -> void:
 
 func aplicar_magia_na_torre(torre) -> void:
 	if magia_selecionada:
-		torre.adicionar_magia(magia_selecionada)
+		if not torre.adicionar_magia(magia_selecionada):
+			aviso_magia = "Esta torre atingiu o limite de 10 magias."
+			print(aviso_magia)
+			return
+		aviso_magia = ""
 		print("Magia ", magia_selecionada.nome, " aplicada na torre!")
 		inventario_magia.erase(magia_selecionada)
 		magia_selecionada = null
@@ -72,7 +77,6 @@ func adicionar_magia_ao_jogador(magia: StatusMagia) -> bool:
 	if dinheiro_atual < magia.preco:
 		print("Dinheiro insuficiente para comprar: ", magia.nome)
 		return false
-	
 	gastar_dinheiro(magia.preco)
 	inventario_magia.append(magia)
 	inventario_mudou.emit()

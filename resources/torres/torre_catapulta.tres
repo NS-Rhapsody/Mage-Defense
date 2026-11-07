@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_owokv")
 nome = "Catapulta"
-preco = 5
+preco = 10
 dano = 1
 vel = 1.0
 alcance = 20.0
